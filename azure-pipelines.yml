@@ -1,0 +1,37 @@
+# Publiceert het package naar de Orbid-NPM feed.
+# Volgt de standaard van de andere componenten: draait wanneer package.json op main wijzigt.
+# Werkwijze: npm version patch && git push devops main
+trigger:
+  branches:
+    include:
+      - main
+  paths:
+    include:
+      - package.json
+
+pr: none
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  # Node 24 nodig: engines vereist ^22.18.0 || >=24.12.0
+  - task: NodeTool@0
+    inputs:
+      versionSpec: '24.x'
+    displayName: 'Install Node.js'
+
+  # devDependencies nodig voor de build in prepublishOnly
+  - script: npm ci
+    displayName: 'Install dependencies'
+
+  - script: npx publint
+    displayName: 'Validate package'
+
+  # prepublishOnly voert type-check, tests, build en size-check uit
+  - task: Npm@1
+    inputs:
+      command: publish
+      publishRegistry: useFeed
+      publishFeed: Orbid-NPM
+    displayName: 'Publish to Orbid-NPM'
