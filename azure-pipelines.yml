@@ -21,6 +21,12 @@ steps:
       versionSpec: '24.x'
     displayName: 'Install Node.js'
 
+  # .npmrc wijst naar Orbid-NPM, dus npm ci heeft credentials nodig
+  - task: npmAuthenticate@0
+    inputs:
+      workingFile: .npmrc
+    displayName: 'Authenticate to Orbid-NPM'
+
   # devDependencies nodig voor de build in prepublishOnly
   - script: npm ci
     displayName: 'Install dependencies'
