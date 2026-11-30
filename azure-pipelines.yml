@@ -31,6 +31,10 @@ steps:
   - script: npm ci
     displayName: 'Install dependencies'
 
+  # dist staat in .gitignore, dus eerst bouwen zodat publint iets te controleren heeft
+  - script: npm run build-only
+    displayName: 'Build'
+
   - script: npx publint
     displayName: 'Validate package'
 
