@@ -38,10 +38,7 @@ steps:
   - script: npx publint
     displayName: 'Validate package'
 
+  # Gebruikt dezelfde credentials als npm ci (npmAuthenticate), geen tweede set via Npm@1.
   # prepublishOnly voert type-check, tests, build en size-check uit
-  - task: Npm@1
-    inputs:
-      command: publish
-      publishRegistry: useFeed
-      publishFeed: Orbid-NPM
+  - script: npm publish
     displayName: 'Publish to Orbid-NPM'
